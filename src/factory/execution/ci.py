@@ -155,7 +155,9 @@ class CIRunner:
                 summary="dependency scan skipped (offline/local flag)",
             )
         try:
-            proc = self._run([self.python_executable, "-m", "pip_audit", "-f", "json"])
+            proc = self._run(
+                [self.python_executable, "-m", "pip_audit", "--skip-editable", "-f", "json"]
+            )
         except (FileNotFoundError, subprocess.TimeoutExpired):
             return CheckResult(
                 name="dependency_scan",

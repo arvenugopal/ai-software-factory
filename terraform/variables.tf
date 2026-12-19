@@ -28,6 +28,12 @@ variable "private_subnet_cidrs" {
   default     = ["10.40.10.0/24", "10.40.20.0/24"]
 }
 
+variable "availability_zones" {
+  description = "Pinned availability zones matching private_subnet_cidrs order."
+  type        = list(string)
+  default     = ["us-east-1a", "us-east-1b"]
+}
+
 variable "container_image_tag" {
   description = "Immutable image tag deployed to ECS Fargate."
   type        = string

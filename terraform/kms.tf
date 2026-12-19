@@ -1,4 +1,7 @@
 data "aws_iam_policy_document" "kms_policy" {
+  # checkov:skip=CKV_AWS_109:KMS key policy delegates key administration to account root per AWS best practice to prevent unrecoverable lockout.
+  # checkov:skip=CKV_AWS_111:KMS key resource policies require "*" as the Resource value to denote this KMS key itself.
+  # checkov:skip=CKV_AWS_356:AWS KMS resource policies require resources=["*"] to refer to the attached key only.
   statement {
     sid    = "EnableRootAccountPermissions"
     effect = "Allow"
@@ -18,11 +21,13 @@ data "aws_iam_policy_document" "kms_policy" {
       identifiers = ["logs.${data.aws_region.current.name}.amazonaws.com"]
     }
     actions = [
-      "kms:Encrypt*",
-      "kms:Decrypt*",
-      "kms:ReEncrypt*",
-      "kms:GenerateDataKey*",
-      "kms:Describe*"
+      "kms:Encrypt",
+      "kms:Decrypt",
+      "kms:ReEncryptFrom",
+      "kms:ReEncryptTo",
+      "kms:GenerateDataKey",
+      "kms:GenerateDataKeyWithoutPlaintext",
+      "kms:DescribeKey"
     ]
     resources = ["*"]
     condition {

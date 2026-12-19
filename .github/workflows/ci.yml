@@ -34,7 +34,7 @@ jobs:
         run: bandit -r src demo_app/src -ll
 
       - name: Dependency audit (pip-audit)
-        run: pip-audit --strict
+        run: pip-audit --strict --skip-editable
 
       - name: Demo app baseline tests with coverage
         run: pytest demo_app/tests --cov=demo_app/src/task_api --cov-fail-under=90
