@@ -1,0 +1,48 @@
+services:
+  - id: task-api
+    name: Task API
+    owner: platform-core
+    tier: tier-2
+    sla: "99.9%"
+    data_classification: internal
+    repo_path: demo_app
+    runtime: python-3.12-fastapi
+    container_dockerfile: demo_app/Dockerfile
+    dependencies: []
+    notes: Sample target microservice exercised end to end by ai-software-factory.
+
+  - id: ai-software-factory
+    name: AI Software Factory Runner
+    owner: platform-engineering
+    tier: tier-1
+    sla: "99.5%"
+    data_classification: confidential
+    repo_path: src/factory
+    runtime: python-3.12-langgraph
+    container_dockerfile: Dockerfile
+    dependencies:
+      - artifact-registry
+      - secrets-manager
+    notes: Four-layer orchestration and control plane; never holds plaintext secrets in git.
+
+  - id: ci-runner
+    name: Deterministic CI Runner
+    owner: devsecops
+    tier: tier-1
+    sla: "99.9%"
+    data_classification: internal
+    repo_path: src/factory/execution/ci.py
+    runtime: python-subprocess
+    dependencies: []
+    notes: Executes ruff, pytest with coverage, bandit SAST, pip-audit, and secret scanning.
+
+  - id: artifact-registry
+    name: Container Artifact Registry
+    owner: cloud-platform
+    tier: tier-1
+    sla: "99.99%"
+    data_classification: internal
+    repo_path: terraform/ecr.tf
+    runtime: aws-ecr
+    dependencies: []
+    notes: Immutable KMS-encrypted image repository with scan-on-push enabled.
