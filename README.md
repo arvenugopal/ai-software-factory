@@ -106,6 +106,24 @@ export ANTHROPIC_API_KEY=<your-key>     # never commit secrets
 
 ---
 
+## 3-Minute Demo Procedure
+
+```bash
+# Re-install editable package if .venv is fresh
+.venv/bin/pip install -e ".[dev]"
+```
+
+1. **Minute 0:00–0:45 — Index & Citation Retrieval:** Run `.venv/bin/factory index` followed by `.venv/bin/factory query "priority filter ADR" --role planner`. Show role-scoped retrieval returning exact file and line citations.
+2. **Minute 0:45–1:45 — Governed Feature Run (3 Human Checkpoints):**
+   - `.venv/bin/factory run --spec specs/001-priority-filter.md --run-id demo-001` → pauses at **`plan`**.
+   - `.venv/bin/factory approve --run-id demo-001 --checkpoint plan --decision approve --actor "Venugopal A.R."` → coder, tester, CI (`ruff`, `pytest --cov`, `bandit`, secret scan), policy engine, and reviewer run; pauses at **`pr`**.
+   - `.venv/bin/factory approve --run-id demo-001 --checkpoint pr --decision approve --actor "Venugopal A.R."` → merges isolated branch and pauses at **`release`**.
+   - `.venv/bin/factory approve --run-id demo-001 --checkpoint release --decision approve --actor "Venugopal A.R."` → tags `v0.2.0` and writes `RELEASE_NOTES.md`.
+3. **Minute 1:45–2:30 — Tamper-Evident Audit Chain:** Run `.venv/bin/factory audit --run-id demo-001 --verify` and show `valid: true` across every agent step and human approval.
+4. **Minute 2:30–3:00 — Kill Switch Containment Drill:** Run `.venv/bin/factory kill --reason "drill" --actor "oncall"` and then `.venv/bin/factory resume-kill --actor "oncall"`.
+
+---
+
 ## How It Works
 
 The factory separates probabilistic model calls from deterministic governance across four layers:
