@@ -1,0 +1,123 @@
+# Per-agent least-privilege identity and RBAC matrix (default-deny).
+protected_globs:
+  - "policies/**"
+  - ".github/**"
+  - "terraform/**"
+  - ".factory/audit/**"
+  - ".env"
+  - ".env.*"
+
+agents:
+  planner:
+    service_account: "svc-factory-planner"
+    allowed_tools:
+      - "context.retrieve"
+      - "llm.generate"
+      - "repo.read"
+    readable_globs:
+      - "specs/**"
+      - "docs/**"
+      - "catalogue/**"
+      - "demo_app/**"
+    writable_globs: []
+    allowed_git_ops:
+      - "status"
+      - "diff"
+      - "log"
+    can_trigger_release: false
+
+  coder:
+    service_account: "svc-factory-coder"
+    allowed_tools:
+      - "context.retrieve"
+      - "llm.generate"
+      - "repo.read"
+      - "repo.write"
+      - "git.exec"
+    readable_globs:
+      - "specs/**"
+      - "docs/**"
+      - "catalogue/**"
+      - "demo_app/**"
+    writable_globs:
+      - "demo_app/src/**"
+      - "demo_app/pyproject.toml"
+    allowed_git_ops:
+      - "branch"
+      - "checkout"
+      - "status"
+      - "diff"
+      - "add"
+      - "commit"
+      - "log"
+    can_trigger_release: false
+
+  tester:
+    service_account: "svc-factory-tester"
+    allowed_tools:
+      - "context.retrieve"
+      - "llm.generate"
+      - "repo.read"
+      - "repo.write"
+      - "git.exec"
+      - "ci.run"
+    readable_globs:
+      - "specs/**"
+      - "docs/**"
+      - "demo_app/**"
+    writable_globs:
+      - "demo_app/tests/**"
+    allowed_git_ops:
+      - "status"
+      - "diff"
+      - "add"
+      - "commit"
+      - "log"
+    can_trigger_release: false
+
+  reviewer:
+    service_account: "svc-factory-reviewer"
+    allowed_tools:
+      - "context.retrieve"
+      - "llm.generate"
+      - "repo.read"
+      - "ci.read"
+      - "policy.read"
+    readable_globs:
+      - "specs/**"
+      - "docs/**"
+      - "catalogue/**"
+      - "demo_app/**"
+    writable_globs: []
+    allowed_git_ops:
+      - "status"
+      - "diff"
+      - "log"
+    can_trigger_release: false
+
+  release_manager:
+    service_account: "svc-factory-release"
+    allowed_tools:
+      - "context.retrieve"
+      - "llm.generate"
+      - "repo.read"
+      - "repo.write"
+      - "git.exec"
+      - "release.build"
+    readable_globs:
+      - "specs/**"
+      - "docs/**"
+      - "catalogue/**"
+      - "demo_app/**"
+      - "releases/**"
+    writable_globs:
+      - "releases/**"
+      - "demo_app/src/task_api/__init__.py"
+    allowed_git_ops:
+      - "status"
+      - "diff"
+      - "log"
+      - "add"
+      - "commit"
+      - "tag"
+    can_trigger_release: true

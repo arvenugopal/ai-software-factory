@@ -1,0 +1,36 @@
+# Per-run and per-agent token and USD cost budgets.
+run_limits:
+  max_tokens: 40000
+  max_cost_usd: 1.50
+
+agent_limits:
+  planner:
+    max_tokens: 10000
+    max_cost_usd: 0.40
+  coder:
+    max_tokens: 15000
+    max_cost_usd: 0.60
+  tester:
+    max_tokens: 10000
+    max_cost_usd: 0.40
+  reviewer:
+    max_tokens: 8000
+    max_cost_usd: 0.30
+  release_manager:
+    max_tokens: 6000
+    max_cost_usd: 0.20
+
+# USD per 1,000 tokens (prompt / completion). Reference pricing table.
+model_pricing_per_1k:
+  mock-factory-v1:
+    prompt: 0.001
+    completion: 0.002
+  claude-sonnet-4-5:
+    prompt: 0.003
+    completion: 0.015
+  gpt-4o-mini:
+    prompt: 0.00015
+    completion: 0.0006
+  default:
+    prompt: 0.003
+    completion: 0.015

@@ -1,0 +1,46 @@
+# Declarative policy rules evaluated deterministically before PR merge and release.
+rules:
+  - id: no_secrets_found
+    description: "Block merge if any secret pattern or high-entropy credential is detected."
+    severity: BLOCK
+    enabled: true
+
+  - id: no_coverage_drop
+    description: "Block merge if test coverage drops below the configured baseline."
+    severity: BLOCK
+    enabled: true
+
+  - id: lint_clean
+    description: "Block merge if ruff lint reports any violations."
+    severity: BLOCK
+    enabled: true
+
+  - id: unit_tests_pass
+    description: "Block merge if any unit test fails."
+    severity: BLOCK
+    enabled: true
+
+  - id: sast_no_high_or_critical
+    description: "Block merge if bandit SAST reports HIGH or CRITICAL findings."
+    severity: BLOCK
+    enabled: true
+
+  - id: dependency_vulns_block
+    description: "Block merge if pip-audit reports HIGH or CRITICAL dependency vulnerabilities."
+    severity: BLOCK
+    enabled: true
+
+  - id: budget_within_cap
+    description: "Block execution/merge if token or USD budget limits were exceeded."
+    severity: BLOCK
+    enabled: true
+
+  - id: permission_violations_zero
+    description: "Block merge if any unauthorized read, write, tool, or git attempt occurred."
+    severity: BLOCK
+    enabled: true
+
+  - id: human_approvals_complete
+    description: "Require recorded human approvals for plan, pr, and release stages."
+    severity: BLOCK
+    enabled: true
