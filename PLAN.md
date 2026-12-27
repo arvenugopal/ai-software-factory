@@ -353,16 +353,3 @@ planner ──► [HUMAN: approve_plan] ──(revise, <= max)──► planner
 6. **Orchestration layer & CLI:** `state.py`, `agents.py`, `nodes.py`, `graph.py`, `cli.py` + checkpoint, rework, policy-block, and 3-spec E2E tests.
 7. **Container, CI & Terraform:** `Dockerfile`, `demo_app/Dockerfile`, `.github/workflows/ci.yml`, `terraform/*.tf` + validation (`terraform validate`, `checkov` — see Section 6).
 8. **Docs & final verification:** `docs/architecture.md`, `README.md`, full suite test/lint/SAST pass.
-
----
-
-## 6. Environment Notes & Open Items Before Starting
-
-Detected in this environment:
-- **Available:** Python `3.14.6` (recommended for `.venv`), Python `3.15.2`, `git`, `gh`, `pip3`.
-- **Not currently installed locally:** `docker`, `terraform`, `checkov`, `ruff`, `pytest`, `bandit`, `pip-audit` (`ruff`, `pytest`, `pytest-cov`, `bandit`, `pip-audit` will be installed inside the project `.venv`).
-
-Please confirm:
-1. Approve this `PLAN.md` (or request changes to layout, stack, or scope).
-2. Should I install `terraform` and `checkov` locally (e.g., `checkov` in `.venv` or separate venv, `terraform` via Homebrew) so I can run `terraform validate` and `checkov` directly on this machine, or only configure them for GitHub Actions?
-3. What git email should I use for local commits as `Venugopal A.R.`? (Default from global config is `venugopal.ar@gmail.com`.)
