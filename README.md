@@ -150,6 +150,7 @@ The factory separates probabilistic model calls from deterministic governance ac
 - `docs/architecture.md` & `docs/adrs/` — Architect-voice design doc, Mermaid diagram, risk register, cost model, and 6 ADRs
 - `terraform/` — AWS ECS Fargate, ECR, KMS, VPC endpoints, CloudWatch, and Secrets Manager shell (validated only, never applied)
 - `.github/workflows/ci.yml` — Lint, SAST, dependency audit, tests, secret scan, Docker build check, `terraform validate`, and Checkov scan
+- `PLAN.md` — Initial design and test plan approved prior to implementation
 
 ### Infrastructure Validation (Do Not Apply)
 
